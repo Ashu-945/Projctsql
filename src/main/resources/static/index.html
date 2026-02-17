@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Injection Lab (Java)</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+    <h1>SQL Injection Practice Lab</h1>
+    <p>This local lab is for learning only.</p>
+
+    <div class="card">
+        <h3>Username Login Lab</h3>
+        <label>Username</label>
+        <input id="username" placeholder="Try admin" />
+
+        <label>Password</label>
+        <input id="password" type="text" placeholder="Try admin123" />
+
+        <div class="buttons">
+            <button id="vulnBtn">Login (Vulnerable)</button>
+            <button id="safeBtn">Login (Safe)</button>
+            <button id="usersBtn">Show Users</button>
+        </div>
+
+        <p class="hint">Bypass payload example for Username: <code>admin' -- </code></p>
+    </div>
+
+    <div class="card">
+        <h3>Email Validation Bypass Lab</h3>
+        <label>Email</label>
+        <input id="email" type="email" placeholder="Try admin@lab.local" />
+
+        <label>Email Password</label>
+        <input id="emailPassword" type="text" placeholder="Try admin123" />
+
+        <div class="buttons">
+            <button id="emailClientCheckedBtn">Email Login (Client Check + Vulnerable API)</button>
+            <button id="emailBypassClientBtn">Bypass Client Check (Vulnerable API)</button>
+            <button id="emailWeakValidationBtn">Email Login (Weak Validation + Vulnerable API)</button>
+            <button id="emailSafeBtn">Email Login (Safe)</button>
+        </div>
+
+        <p class="hint">Payload that can pass weak server check: <code>admin@lab.local' OR '1'='1' -- </code></p>
+    </div>
+
+    <div class="card">
+        <h3>Response</h3>
+        <pre id="output">No output yet.</pre>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
