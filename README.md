@@ -19,6 +19,21 @@ mvn spring-boot:run
 Then open:
 - http://localhost:8080
 
+## Deploy on Render (Web Service)
+1. Push this repo to GitHub.
+2. In Render, click **New +** -> **Blueprint**.
+3. Select your repo (Render will use `render.yaml` from this project).
+4. Confirm service settings:
+   - Build command: `mvn clean package -DskipTests`
+   - Start command: `java -jar target/sqli-lab-*.jar`
+   - Java version: `17`
+5. Deploy.
+
+### Important notes for this lab app
+- The app uses in-memory H2 (`jdbc:h2:mem:...`), so all data resets on restart/redeploy.
+- `server.port` is configured as `server.port=${PORT:8080}` for Render compatibility.
+- This project is intentionally vulnerable for learning; avoid public internet exposure unless access is restricted.
+
 ## Seed users
 - `admin / admin123 / admin@lab.local`
 - `alice / alice123 / alice@lab.local`
