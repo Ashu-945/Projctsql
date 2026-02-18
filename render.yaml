@@ -1,10 +1,6 @@
 services:
   - type: web
     name: sqli-lab
-    runtime: java
+    runtime: docker
     plan: free
-    buildCommand: mvn clean package -DskipTests
-    startCommand: java -jar target/sqli-lab-*.jar
-    envVars:
-      - key: JAVA_VERSION
-        value: 17
+    dockerfilePath: ./Dockerfile

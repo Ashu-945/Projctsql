@@ -21,17 +21,20 @@ Then open:
 
 ## Deploy on Render (Web Service)
 1. Push this repo to GitHub.
-2. In Render, click **New +** -> **Blueprint**.
-3. Select your repo (Render will use `render.yaml` from this project).
-4. Confirm service settings:
-   - Build command: `mvn clean package -DskipTests`
-   - Start command: `java -jar target/sqli-lab-*.jar`
-   - Java version: `17`
-5. Deploy.
+2. In Render, click **New +** -> **Web Service**.
+3. Select your repo.
+4. In **Language**, select **Docker**.
+5. Keep **Root Directory** empty (unless your `Dockerfile` is in a subfolder).
+6. Click **Deploy Web Service**.
+
+### Alternative (Blueprint)
+1. In Render, click **New +** -> **Blueprint**.
+2. Select your repo (Render reads `render.yaml`).
+3. Deploy.
 
 ### Important notes for this lab app
 - The app uses in-memory H2 (`jdbc:h2:mem:...`), so all data resets on restart/redeploy.
-- `server.port` is configured as `server.port=${PORT:8080}` for Render compatibility.
+- The container starts Spring Boot with Render's `PORT` value automatically.
 - This project is intentionally vulnerable for learning; avoid public internet exposure unless access is restricted.
 
 ## Seed users
